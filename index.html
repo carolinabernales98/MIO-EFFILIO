@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mio Effilio • Tienda de Ropa</title>
+  <style>
+    :root{
+      --arena:#e8dfd3;
+      --arena-claro:#f4eee7;
+      --marron:#5c4632;
+      --marron-oscuro:#3b2b20;
+      --text:#2e2a27;
+      --card:#ffffff;
+      --muted:#7a6f68;
+      font-family:'Inter',sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--arena-claro);color:var(--text);}    
+    header{background:var(--arena);padding:22px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+    .logo{font-weight:700;font-size:26px;color:var(--marron-oscuro);}    
+    nav a, nav button{margin-left:20px;text-decoration:none;font-weight:500;color:var(--marron);}    
+    .hero{padding:70px 20px;text-align:center;background:var(--arena);}    
+    .hero h1{font-size:44px;color:var(--marron-oscuro);}    
+    .hero p{margin-top:10px;color:var(--muted);}    
+    .carousel{position:relative; overflow:hidden; width:100%; height:420px; margin:0 auto;}
+    .carousel .slide{position:absolute; width:100%; height:100%; opacity:0; transition:opacity 1s ease-in-out;}
+    .carousel img{width:100%; height:100%; object-fit:cover;}
+    .carousel .slide.active{opacity:1;}
+    .productos{padding:40px 20px;max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;}    
+    .card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 6px 16px rgba(0,0,0,.06);text-align:center;}    
+    .card img{width:100%;border-radius:10px;}    
+    .card h3{margin-top:10px;font-size:19px;color:var(--marron-oscuro);}    
+    .card p{color:var(--muted);margin-top:6px;}    
+    .btn{display:inline-block;margin-top:12px;padding:10px 16px;background:var(--marron);color:white;text-decoration:none;border-radius:8px;font-weight:600;cursor:pointer;}    
+    #carritoBtn{background:var(--marron-oscuro);}    
+    #carrito{position:fixed;top:0;right:0;width:320px;height:100%;background:var(--arena);box-shadow:-2px 0 10px rgba(0,0,0,.15);padding:20px;display:none;flex-direction:column;}    
+    #carrito h2{color:var(--marron-oscuro);}    
+    .item-carrito{margin-top:10px;padding:10px;background:white;border-radius:10px;color:var(--text);}    
+    .sobre-nosotros{padding:60px 20px;max-width:900px;margin:50px auto;background:var(--arena);border-radius:18px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.05);}    
+    .sobre-nosotros h2{color:var(--marron-oscuro);font-size:32px;margin-bottom:15px;}    
+    .sobre-nosotros p{color:var(--marron);font-size:17px;line-height:1.6;}    
+    .admin{padding:40px; max-width:800px; margin:40px auto; background:#fff7f0; border-radius:16px; box-shadow:0 6px 14px rgba(0,0,0,.07);}    
+    .admin input, .admin button{display:block; width:100%; padding:10px; margin-top:12px;}    
+    .pago{background:#fff; padding:20px; border-radius:12px; box-shadow:0 0 10px rgba(0,0,0,.08); max-width:500px; margin:40px auto;}    
+    .pago select, .pago button{width:100%; padding:12px; margin-top:10px;}
+    footer{margin-top:40px;padding:20px;background:var(--arena);text-align:center;color:var(--muted);font-size:15px;}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">Mio Effilio</div>
+  <nav>
+    <a href="#productos">Productos</a>
+    <a href="#sobre">Sobre Nosotras</a>
+    <a href="#contacto">Contacto</a>
+    <button id="carritoBtn" class="btn">Carrito</button>
+  </nav>
+</header>
+
+<!-- Carrusel tipo H&M -->
+<section class="carousel">
+  <div class="slide active"><img src="https://images.unsplash.com/photo-1520975922071-a6b87a1d1042?q=80&w=1200" alt="Modelo 1"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200" alt="Modelo 2"></div>
+  <div class="slide"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200" alt="Modelo 3"></div>
+</section>
+
+<section class="productos" id="productos">
+<!-- Productos 10 iniciales -->
+<div class="card"><img src="https://images.pexels.com/photos/7679721/pexels-photo-7679721.jpeg"><h3>Polera Oversize Beige</h3><p>S/ 89.90</p><button class="btn" onclick="agregarCarrito('Polera Oversize Beige', 89.90)">Agregar</button></div>
+<div class="card"><img src="https://images.pexels.com/photos/5745172/pexels-photo-5745172.jpeg"><h3>Pantalón Cargo Arena</h3><p>S/ 119.90</p><button class="btn" onclick="agregarCarrito('Pantalón Cargo Arena', 119.90)">Agregar</button></div>
+<div class="card"><img src="https://images.pexels.com/photos/6311653/pexels-photo-6311653.jpeg"><h3>Casaca Marrón Urban</h3><p>S/ 159.90</p><button class="btn" onclick="agregarCarrito('Casaca Marrón Urban',159.90)">Agregar</button></div>
+<div class="card"><img src="https://images.pexels.com/photos/7679868/pexels-photo-7679868.jpeg"><h3>Blusa ligera Caramelo</h3><p>S/ 69.90</p><button class="btn" onclick="agregarCarrito('Blusa ligera Caramelo',69.90)">Agregar</button></div>
+<div class="card"><img src="https://images.pexels.com/photos/6311393/pexels-photo-6311393.jpeg"><h3>Polo Crop Arena</h3><p>S/ 49.90</p><button class="btn" onclick="agregarCarrito('Polo Crop Arena',49.90)">Agregar</button></div>
+<div class="card"><img src="https://images.pexels.com/photos/6311310/pexels-photo-6311310.jpeg"><h3>Chompa Suave Mocha</h3><p>S/ 109.90</p><button class="btn" onclick="agregarCarrito('Chompa Suave Mocha',109.90)">Agregar</button></div>
+<div class="card"><img src="https://images.pexels.com/photos/6995870/pexels-photo-6995870.jpeg"><h3>Falda Midi Arena</h3><p>S/ 79.90</p><button class="btn" onclick="agregarCarrito('Falda Midi Arena',79.90)">Agregar</button></div>
+<div class="card"><img src="https://images.pexels.com/photos/6311650/pexels-photo-6311650.jpeg"><h3>Casaca Suede Café</h3><p>S/ 169.90</p><button class="btn" onclick="agregarCarrito('Casaca Suede Café',169.90)">Agregar</button></div>
+<div class="card"><img src="https://images.pexels.com/photos/7679878/pexels-photo-7679878.jpeg"><h3>Pantalón Recto Chocolate</h3><p>S/ 129.90</p><button class="btn" onclick="agregarCarrito('Pantalón Recto Chocolate',129.90)">Agregar</button></div>
+<div class="card"><img src="https://images.pexels.com/photos/6995881/pexels-photo-6995881.jpeg"><h3>Top Minimal Beige</h3><p>S/ 39.90</p><button class="btn" onclick="agregarCarrito('Top Minimal Beige',39.90)">Agregar</button></div>
+</section>
+
+<section class="sobre-nosotros" id="sobre">
+  <h2>Sobre Nosotras</h2>
+  <p>Mio Effilio nace del corazón de mujeres peruanas que buscan fusionar <strong>comodidad, estilo y autenticidad</strong> en cada prenda. Creamos ropa con detalles únicos que reflejan personalidad, suavidad y elegancia. Nuestro objetivo es ofrecer prendas que acompañen tu día a día y resalten tu esencia de manera natural y sofisticada.</p>
+</section>
+
+<div id="carrito">
+  <h2>Tu Carrito</h2>
+  <div id="items"></div>
+  <p style="margin-top:20px;font-weight:700">Total: S/ <span id="total">0.00</span></p>
+  <button class="btn" onclick="cerrarCarrito()" style="margin-top:20px;background:var(--marron-oscuro)">Cerrar</button>
+</div>
+
+<section class="pago">
+  <h2>Finalizar Compra</h2>
+  <p>Selecciona tu método de pago:</p>
+  <select>
+    <option>Yape</option>
+    <option>Plin</option>
+    <option>Transferencia Bancaria</option>
+    <option>Pago contraentrega</option>
+  </select>
+  <button>Pagar Ahora</button>
+</section>
+
+<section class="admin">
+  <h2>Panel de Administración</h2>
+  <p>Añade nuevos productos fácilmente:</p>
+  <input placeholder="Nombre del producto" />
+  <input placeholder="Precio" />
+  <input placeholder="URL de imagen" />
+  <button>Añadir Producto</button>
+</section>
+
+<footer id="contacto">
+  Síguenos en redes: Instagram | TikTok | WhatsApp<br>
+  © 2025 Mio Effilio
+</footer>
+
+<script>
+let carrito=[];
+function agregarCarrito(nombre,precio){carrito.push({nombre,precio});actualizarCarrito();abrirCarrito();}
+function actualizarCarrito(){const cont=document.getElementById('items');cont.innerHTML='';let total=0;carrito.forEach(item=>{const div=document.createElement('div');div.className='item-carrito';div.textContent=item.nombre+' - S/ '+item.precio.toFixed(2);cont.appendChild(div);total+=item.precio;});document.getElementById('total').textContent=total.toFixed(2);}
+function abrirCarrito(){document.getElementById('carrito').style.display='flex';}
+function cerrarCarrito(){document.getElementById('carrito').style.display='none';}
+document.getElementById('carritoBtn').addEventListener('click',abrirCarrito);
+
+// Carrusel automático
+let currentSlide=0;
+const slides=document.querySelectorAll('.carousel .slide');
+setInterval(()=>{slides[currentSlide].classList.remove('active');currentSlide=(currentSlide+1)%slides.length;slides[currentSlide].classList.add('active');},4000);
+</script>
+</body>
+</html>
